@@ -3,7 +3,7 @@ export const registerSettings = function () {
     /**
      * Option to set fog opacity for the GM.
      */
-     game.settings.register("lessfog", "fog_opacity", {
+     game.settings.register("lessfog-v14", "fog_opacity", {
         name: "Fog Opacity",
         hint: "Opacity of fog layer. By default only for GMs (0 to 1 where 0 is fully transparent and 1 is fully opaque). Less Fog module default is 0.75. Value without this module is 1.0.",
         scope: "world",
@@ -23,7 +23,7 @@ export const registerSettings = function () {
     /**
      * Option to reveal tokens to the GM.
      */
-    game.settings.register("lessfog", "reveal_tokens", {
+    game.settings.register("lessfog-v14", "reveal_tokens", {
         name: "Reveal Tokens",
         hint: "Reveal all tokens on the canvas to the GM at all times (unless the Levels module is enabled).",
         scope: "world",
@@ -38,7 +38,7 @@ export const registerSettings = function () {
     /**
      * Option to affect all players
      */
-    game.settings.register("lessfog", "affect_all", {
+    game.settings.register("lessfog-v14", "affect_all", {
         name: "Reveal to All Players",
         hint: "Reveal Unexplored areas and tokens to all players (useful if you just want to know about line of sight).",
         scope: "world",
@@ -53,7 +53,7 @@ export const registerSettings = function () {
     /**
      * Hidden option used by GM vision button
      */
-    game.settings.register("lessfog", "showAllToGM", {
+    game.settings.register("lessfog-v14", "showAllToGM", {
         name: "Show All to GM",
         scope: "client",
         config: false,
@@ -66,8 +66,8 @@ export const registerSettings = function () {
     });
 }
 export const loadSettings = function () {
-    settings.fog_opacity = game.settings.get("lessfog", "fog_opacity");
-    settings.reveal_tokens = game.settings.get("lessfog", "reveal_tokens");
-    settings.affect_all = game.settings.get("lessfog", "affect_all");
-    settings.showAllToGM = game.settings.get("lessfog", "showAllToGM");
+    settings.fog_opacity = game.settings.get("lessfog-v14", "fog_opacity");
+    settings.reveal_tokens = game.settings.get("lessfog-v14", "reveal_tokens");
+    settings.affect_all = game.settings.get("lessfog-v14", "affect_all");
+    settings.showAllToGM = game.settings.get("lessfog-v14", "showAllToGM");
 }

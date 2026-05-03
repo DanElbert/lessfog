@@ -3,7 +3,7 @@ import { loadSettings, registerSettings, settings } from './module/settings.js';
 import { debug } from './module/lib.js';
 import { libWrapper } from "./module/shim.js";
 
-CONFIG.LESSFOG = { addTokenVisionButton: true };
+CONFIG.LESSFOG_V14 = { addTokenVisionButton: true };
 
 /* ------------------------------------ */
 /* Initialize module					*/
@@ -26,14 +26,14 @@ Hooks.once('setup', function () {
 
     // PF2E game system provides token vision button
     if (game.system.id === "pf2e") {
-        CONFIG.LESSFOG.addTokenVisionButton = false;
+        CONFIG.LESSFOG_V14.addTokenVisionButton = false;
         debug.log(false, 'Token vision button provided by PF2e game system');
     }
 
     // Disable sight layer's token vision if GM and option enabled
-    if (CONFIG.LESSFOG.addTokenVisionButton) {
+    if (CONFIG.LESSFOG_V14.addTokenVisionButton) {
         debug.log(false, 'Token vision button provided by Less Fog module');
-        libWrapper.register('lessfog', 'CanvasVisibility.prototype.tokenVision', function (wrapped, ...args) {
+        libWrapper.register('lessfog-v14', 'CanvasVisibility.prototype.tokenVision', function (wrapped, ...args) {
             let result = wrapped(...args);
             return (game.user.isGM && settings.showAllToGM) ? false : result;
         }, 'MIXED', { perf_mode: 'FAST' });
@@ -43,7 +43,7 @@ Hooks.once('setup', function () {
     if (game.modules.get("levels")?.active) {
         debug.log(false, 'Levels module enabled; override option to Reveal Tokens to GM');
     } else {
-        libWrapper.register('lessfog', 'Token.prototype.isVisible', function (wrapped, ...args) {
+        libWrapper.register('lessfog-v14', 'Token.prototype.isVisible', function (wrapped, ...args) {
             let result = wrapped(...args);
             return (settings.reveal_tokens && (game.user.isGM || settings.affect_all)) ? true : result;
         }, 'MIXED', { perf_mode: 'FAST' });
@@ -68,22 +68,23 @@ Hooks.once('canvasReady', function () {
 /* ------------------------------------ */
 
 Hooks.on('getSceneControlButtons', controls => {
-    if (CONFIG.LESSFOG.addTokenVisionButton && game.user.isGM) {
-        controls.tokens.tools.lessfogGMVision = {
-            name: "lessfogGMVision",
+    if (CONFIG.LESSFOG_V14.addTokenVisionButton && game.user.isGM) {
+        controls.tokens.tools.lessfogV14GMVision = {
+            name: "lessfogV14GMVision",
+            order: 99,
             title: "Toggle GM Vision",
-            icon: "far fa-eye-slash",
+            icon: "fa-regular fa-eye-slash",
             toggle: true,
-            active: game.settings.get("lessfog", "showAllToGM"),
+            active: game.settings.get("lessfog-v14", "showAllToGM"),
             visible: game.user.isGM,
-            onChange: (event, toggled) => game.settings.set("lessfog", "showAllToGM", toggled)
+            onChange: (event, toggled) => game.settings.set("lessfog-v14", "showAllToGM", toggled)
         };
     }
 });
 
 Hooks.on("drawCanvasVisibility", layer => {
-    if (game.user.isGM || game.settings.get("lessfog", "affect_all")) {
+    if (game.user.isGM || game.settings.get("lessfog-v14", "affect_all")) {
         debug.log(false,'Add alpha filter to fog layer');
-        layer.filters.push(new PIXI.AlphaFilter(game.settings.get("lessfog", "fog_opacity")));
+        layer.filters.push(new PIXI.AlphaFilter(game.settings.get("lessfog-v14", "fog_opacity")));
     }
 });

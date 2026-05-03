@@ -1,5 +1,7 @@
 # Less Fog
 
+**Foundry v14 manifest URL:** `https://raw.githubusercontent.com/DanElbert/lessfog/foundry-v14-compat/module.json`
+
 Module to enhance visibility for the GM and Players in Foundry VTT.  Module options are described below.
 
 ![Options](images/options.png)

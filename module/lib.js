@@ -1,4 +1,4 @@
-export const MODULE_ID = 'lessfog';
+export const MODULE_ID = 'lessfog-v14';
 
 /**
  * Helper function to test game generation
